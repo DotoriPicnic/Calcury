@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Calcury — Fun Psychology Tests, Mini Games &amp; Calculators</title>
+  <meta name="description" content="Mental age tests, psychology quizzes, mini games, and handy calculators, all in one fun place." />
+  <!-- lang/title/description are the pre-JS default (English). js/i18n swaps
+       <html lang> and re-renders all in-app text once the detected/saved
+       locale loads; see js/app.js applyStaticText(). -->
+  <meta name="theme-color" content="#F4F7FB" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="page-shell">
+
+    <!-- Desktop-only left ad rail — disabled until ads are actually wired up.
+    <aside class="ad-sidebar ad-sidebar-left" aria-label="광고">
+      <div class="ad-box">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <span class="ad-placeholder-text">160 x 600<br />Google AdSense</span>
+      </div>
+    </aside>
+    -->
+
+    <div class="app-container">
+
+      <!-- Top banner ad — disabled until ads are actually wired up.
+      <div class="ad-banner ad-banner-top" aria-label="광고">
+        <div class="ad-box ad-box-horizontal">
+          <span class="ad-label">ADVERTISEMENT</span>
+          <span class="ad-placeholder-text">728 x 90 · Google AdSense</span>
+        </div>
+      </div>
+      -->
+
+      <div class="app-card" id="app-card">
+        <header class="app-header">
+          <button class="app-logo" type="button" data-action="go" data-route="#/" id="app-logo-btn">
+            <span class="app-logo-mark" aria-hidden="true">🧮</span>
+            <span class="app-logo-text">Calcury</span>
+          </button>
+          <button class="hamburger-btn" type="button" data-action="menu-open" id="hamburger-btn" aria-haspopup="true">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </header>
+
+        <main id="view-root" class="app-main" tabindex="-1"></main>
+
+        <!-- Bottom banner ad (result page only) — disabled until ads are actually wired up.
+        <div class="ad-banner ad-banner-bottom" aria-label="광고">
+          <div class="ad-box ad-box-horizontal">
+            <span class="ad-label">ADVERTISEMENT</span>
+            <span class="ad-placeholder-text">320 x 100 · Amazon Affiliate</span>
+          </div>
+        </div>
+        -->
+
+        <footer class="app-footer">
+          <p id="footer-copyright"></p>
+        </footer>
+      </div>
+
+    </div>
+
+    <!-- Desktop-only right ad rail — disabled until ads are actually wired up.
+    <aside class="ad-sidebar ad-sidebar-right" aria-label="광고">
+      <div class="ad-box">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <span class="ad-placeholder-text">160 x 600<br />Amazon Affiliate</span>
+      </div>
+    </aside>
+    -->
+
+  </div>
+
+  <!-- Slide-in navigation menu -->
+  <div class="menu-overlay" id="menu-overlay" data-action="menu-close"></div>
+  <nav class="menu-drawer" id="menu-drawer">
+    <div class="menu-drawer-head">
+      <span class="app-logo-text" id="menu-title"></span>
+      <button class="menu-close-btn" type="button" data-action="menu-close" id="menu-close-btn">✕</button>
+    </div>
+    <ul class="menu-links" id="menu-links"></ul>
+    <div class="menu-lang" id="menu-lang"></div>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
