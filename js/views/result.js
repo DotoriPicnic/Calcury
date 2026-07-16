@@ -1,4 +1,4 @@
-import { getQuiz, clampScore, quizzes } from "../data.js";
+import { getQuiz, clampScore, getResultKey, quizzes } from "../data.js";
 import { getCount, formatCount, hasReacted } from "../stats.js";
 import { t, formatOrdinal } from "../i18n/index.js";
 
@@ -33,10 +33,11 @@ export function render(params) {
   }
 
   const score = clampScore(quiz, rawScore);
+  const resultKey = getResultKey(quiz, score);
   const total = quiz.questions.length;
   const quizTitle = t(`quizzes.${quiz.id}.title`);
-  const resultTitle = t(`quizzes.${quiz.id}.results.${score}.title`);
-  const resultDesc = t(`quizzes.${quiz.id}.results.${score}.desc`);
+  const resultTitle = t(`quizzes.${quiz.id}.results.${resultKey}.title`);
+  const resultDesc = t(`quizzes.${quiz.id}.results.${resultKey}.desc`);
   const shareUrl = shareUrlFor(quiz);
 
   const shareText = t(`quizzes.${quiz.id}.shareText`, { resultTitle, resultDesc });

@@ -1,4 +1,4 @@
-import { quizzes, weeklyTop10, arcadeGames } from "../data.js";
+import { quizzes, weeklyTop10, arcadeGames, getQuiz } from "../data.js";
 import { getCount, formatCount } from "../stats.js";
 import { t } from "../i18n/index.js";
 
@@ -38,7 +38,11 @@ function quizCard(quiz) {
 }
 
 function top10Row(item) {
-  const locked = item.quizId !== "brain_test";
+  // `weeklyTop10` items don't all correspond to a real `quizzes` entry
+  // (placeholder_6..10 are display-only rows, see data.js) — locked unless
+  // we can resolve an actual, active quiz for this id.
+  const referencedQuiz = getQuiz(item.quizId);
+  const locked = !referencedQuiz || !referencedQuiz.active;
   return `
     <li>
       <button

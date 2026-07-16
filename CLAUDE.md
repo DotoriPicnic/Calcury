@@ -79,17 +79,87 @@ Card → intro → quiz → loading → result:
 3. `#/loading?id=X` — fixed 1.5s spinner; in parallel it fires `incrementCount('X_complete')`
    (capped at 2.5s via `Promise.race`, see below) and forwards the resulting rank as `&rank=N` to
    the result page if it resolved in time.
-4. `#/result?id=X&score=N&rank=N` — looks up the result bucket by exact `score` match in
-   `quiz.results`, shows the completion rank, a like button, share links, and a "copy result" button.
+4. `#/result?id=X&score=N&rank=N` — resolves `score` to a result bucket (see below), shows the
+   completion rank, a like button, share links, and a "copy result" button.
 
-`js/data.js` holds only quiz *structure* — ids, scoring `values`, colors, emoji, counts — no display
-text at all (see the i18n section below for where the text lives). Each question is
-`{ id, values: [yesValue, noValue] }`; scoring is a simple cumulative sum of the chosen value across
-all 25 questions. Since scores always run `0..questions.length` with no gaps, there's no separate
-"results" structure to keep in sync — `clampScore(quiz, score)` just clamps into that range, and the
-result copy is looked up directly at `quizzes.<id>.results.<score>` in the locale files. Only
-`brain_test` is `active: true`; the rest are locked placeholders (`data-action="locked"` → toast, no
-route).
+`js/data.js` holds only quiz *structure* — ids, scoring `values`, result bucket ranges, colors,
+emoji, counts — no display text at all (see the i18n section below for where the text lives). Each
+question is `{ id, values: [yesValue, noValue] }`; scoring is a simple cumulative sum of the chosen
+value across all questions. Each quiz also has a `results` array of `{ key, min, max }` buckets
+covering the full possible score range with no gaps or overlaps — `clampScore(quiz, score)` clamps a
+raw score into that range, and `getResultKey(quiz, score)` maps it to the bucket whose `[min, max]`
+it falls into. The result copy is looked up at `quizzes.<id>.results.<key>` in the locale files,
+where `<key>` is the bucket's `key`, not necessarily the raw score — `brain_test` happens to use one
+single-point bucket per exact score (`sequentialResultBuckets(25)` in data.js generates the 26
+`{key: "0", min:0, max:0}` … `{key:"25", min:25, max:25}` entries), but a quiz doesn't have to: see
+"Adding a new quiz" below for a bucket with a wider range. Only `brain_test` is `active: true`; the
+rest are locked placeholders (`data-action="locked"` → toast, no route).
+
+### Adding a new quiz
+
+Every view (`home.js`, `intro.js`, `quiz.js`, `result.js`, `pages.js`) is driven generically off
+`quiz.id` — none of them special-case `brain_test`. Adding a new quiz is purely additive: one object
+in `js/data.js`'s `quizzes` array (structure, no text) plus one matching `quizzes.<id>` section in
+*both* `js/i18n/locales/en.js` and `ko.js` (all display text). No view code changes.
+
+**1. `js/data.js`** — append to the `quizzes` array:
+
+```js
+{
+  id: "placeholder_2",       // must match the locale files' quizzes.<id> key
+  active: true,               // flip from false once content is ready — this alone makes it
+                               // playable everywhere (home grid, intro, quiz, result, reco cards)
+  emoji: "🎭",
+  gradient: "linear-gradient(135deg, #F6AD55 0%, #F687B3 100%)",
+  participants: 50000,        // cosmetic seed count, see js/stats.js for how it blends with real counts
+  estMinutes: 3,
+  author: "Calcury",
+  questions: [
+    { id: 1, values: [1, 0] },  // [scoreIfYes, scoreIfNo] — Yes/No labels are fixed app-wide
+    { id: 2, values: [0, 1] },  // (common.yes / common.no), only the per-question values differ
+    // ... any number of questions
+  ],
+  // Bucket ranges must cover [lowest min, highest max] with zero gaps/overlaps — run
+  // scripts/check-quiz-content.mjs to verify. Doesn't have to be one bucket per score:
+  results: [
+    { key: "dreamer", min: 0, max: 4 },   // score 0-4   -> quizzes.placeholder_2.results.dreamer
+    { key: "realist", min: 5, max: 9 },   // score 5-9   -> quizzes.placeholder_2.results.realist
+    { key: "planner", min: 10, max: 14 }  // score 10-14 -> quizzes.placeholder_2.results.planner
+  ]
+}
+```
+
+**2. `js/i18n/locales/en.js` and `ko.js`** — add the matching section under `quizzes` in *both*
+files (same key structure in each, see the i18n section below):
+
+```js
+quizzes: {
+  placeholder_2: {
+    title: "…", subtitle: "…", category: "…", shareText: "…",     // shareText: see the
+                                                                      // "grammar-sensitive templates" note below
+    teaser: ["…", "…"],        // non-empty array, shown on the intro page
+    tags: ["…", "…"],           // non-empty array, shown as pills on the intro page
+    questions: { 1: "…", 2: "…" /* one entry per question id above */ },
+    results: {
+      dreamer: { title: "…", desc: "…" },   // keyed by bucket `key`, not by score
+      realist: { title: "…", desc: "…" },
+      planner: { title: "…", desc: "…" }
+    }
+  }
+}
+```
+
+**3. Validate, then flip `active: true`.** Run both content-check scripts — they cover different
+things and both matter:
+
+```bash
+node scripts/check-locales.mjs        # en.js / ko.js have the exact same keys
+node scripts/check-quiz-content.mjs   # every active quiz's questions/results are present in each
+                                       # locale, and its data.js result buckets have no gaps/overlaps
+```
+
+That's the whole checklist — original writing per "Content provenance" above, no scraping/adapting
+another site's questions or results.
 
 ### Content provenance
 
