@@ -125,6 +125,7 @@ export const menuLinks = [
 // `active: true` — the rest are locked placeholders (`data-action="locked"`).
 export const arcadeGames = [
   { id: "apple_match", active: true, emoji: "🍎", route: "#/apple-match" },
+  { id: "fruit_merge", active: true, emoji: "🍉", route: "#/fruit-merge" },
   { id: "mini_puzzle", active: false, emoji: "🧩" },
   { id: "reaction_test", active: false, emoji: "🎯" },
   { id: "card_match", active: false, emoji: "🃏" }

@@ -87,6 +87,7 @@ export default {
   arcade: {
     games: {
       apple_match: { title: "Apple Match 10" },
+      fruit_merge: { title: "Fruit Merge" },
       mini_puzzle: { title: "Mini Puzzle" },
       reaction_test: { title: "Reaction Speed Test" },
       card_match: { title: "Card Match" }
@@ -104,6 +105,24 @@ export default {
     startTitle: "Ready to play?",
     startButton: "Start Game",
     gameOverTitle: "Time's Up!",
+    finalScoreLabel: "Final score",
+    restartButton: "Play Again",
+    backButton: "← Back to Arcade"
+  },
+
+  // --------------------------------------------------------------------------
+  // fruitMerge.js — physics-based merge puzzle. Drop fruit, merge matching
+  // pairs up into the next tier, don't let the stack cross the line.
+  // --------------------------------------------------------------------------
+  fruitMerge: {
+    scoreLabel: "SCORE",
+    nextLabel: "NEXT",
+    hint: "Tap to drop a fruit — merge two of the same kind to grow it!",
+    startTitle: "Ready to play?",
+    startButton: "Start Game",
+    loadingButton: "Loading…",
+    loadFailedToast: "Couldn't load the game engine — check your connection and try again.",
+    gameOverTitle: "Game Over!",
     finalScoreLabel: "Final score",
     restartButton: "Play Again",
     backButton: "← Back to Arcade"

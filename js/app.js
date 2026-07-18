@@ -13,6 +13,7 @@ import * as QuizView from "./views/quiz.js";
 import * as LoadingView from "./views/loading.js";
 import * as ResultView from "./views/result.js";
 import * as AppleMatchView from "./views/appleMatch.js";
+import * as FruitMergeView from "./views/fruitMerge.js";
 import {
   renderAbout,
   renderTests,
@@ -27,6 +28,7 @@ registerRoute("/quiz", QuizView);
 registerRoute("/loading", LoadingView);
 registerRoute("/result", ResultView);
 registerRoute("/apple-match", AppleMatchView);
+registerRoute("/fruit-merge", FruitMergeView);
 registerRoute("/about", { render: renderAbout });
 registerRoute("/tests", { render: renderTests });
 registerRoute("/games", { render: renderGames });
@@ -248,6 +250,9 @@ function onDocumentClick(event) {
       break;
     case "start-apple-match":
       AppleMatchView.startRound();
+      break;
+    case "start-fruit-merge":
+      FruitMergeView.startRound();
       break;
     case "menu-open":
       openMenu();

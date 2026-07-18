@@ -59,6 +59,7 @@ export default {
   arcade: {
     games: {
       apple_match: { title: "애플 매치 10" },
+      fruit_merge: { title: "과일 합체" },
       mini_puzzle: { title: "미니 퍼즐" },
       reaction_test: { title: "반응속도 테스트" },
       card_match: { title: "카드 짝맞추기" }
@@ -72,6 +73,20 @@ export default {
     startTitle: "게임을 시작할까요?",
     startButton: "게임 시작",
     gameOverTitle: "시간 종료!",
+    finalScoreLabel: "최종 점수",
+    restartButton: "다시 하기",
+    backButton: "← 오락실로"
+  },
+
+  fruitMerge: {
+    scoreLabel: "점수",
+    nextLabel: "다음",
+    hint: "탭해서 과일을 떨어뜨리고, 같은 과일끼리 합쳐서 키워보세요!",
+    startTitle: "게임을 시작할까요?",
+    startButton: "게임 시작",
+    loadingButton: "불러오는 중…",
+    loadFailedToast: "게임 엔진을 불러오지 못했어요. 연결 상태를 확인하고 다시 시도해 주세요.",
+    gameOverTitle: "게임 종료!",
     finalScoreLabel: "최종 점수",
     restartButton: "다시 하기",
     backButton: "← 오락실로"
